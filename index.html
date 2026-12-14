@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Damir Dez — портфолио</title>
+  <meta name="description" content="Портфолио веб-дизайнера и разработчика: сайты, проекты в работе и опыт.">
+  <meta property="og:title" content="Damir Dez — портфолио">
+  <meta property="og:description" content="Сайты, проекты в работе и опыт.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4f4f4">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="draft" id="draft" hidden>
+    Черновик: тексты и работы — примеры. Замени их в файле content.js и поставь draft: false.
+  </div>
+
+  <header class="top">
+    <div class="top-in">
+      <a class="logo" href="#top" id="logo">Damir Dez</a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#works">Работы</a>
+        <a href="#about">Обо мне</a>
+        <a href="#experience">Опыт</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- Первый экран -->
+    <section class="hero">
+      <div class="card intro">
+        <span class="pill status" id="h-status"></span>
+        <h1 id="h-name"></h1>
+        <p class="role" id="h-role"></p>
+        <p class="text" id="h-intro"></p>
+        <div class="actions">
+          <a class="btn" href="#works">Смотреть работы</a>
+          <a class="btn ghost" href="#contact">Связаться</a>
+        </div>
+      </div>
+      <figure class="card photo" id="photo"></figure>
+      <div class="card fact"><span>Где</span><b id="f-loc"></b></div>
+      <div class="card fact"><span>Проекты</span><b id="f-works"></b></div>
+      <div class="card fact"><span>Опыт</span><b id="f-exp"></b></div>
+    </section>
+
+    <!-- Работы -->
+    <section class="sec" id="works">
+      <div class="sec-head">
+        <h2>Работы</h2>
+        <div class="filters" id="filters" aria-label="Фильтр работ"></div>
+      </div>
+      <div class="works" id="works-grid"></div>
+    </section>
+
+    <!-- Обо мне -->
+    <section class="sec" id="about">
+      <div class="sec-head"><h2>Обо мне</h2></div>
+      <div class="about">
+        <div class="card about-main">
+          <p class="lead" id="a-lead"></p>
+          <div class="text" id="a-text"></div>
+        </div>
+        <div class="card">
+          <h3>Умею</h3>
+          <ul class="chips" id="a-skills"></ul>
+        </div>
+        <div class="card">
+          <h3>Инструменты</h3>
+          <ul class="chips" id="a-tools"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Опыт -->
+    <section class="sec" id="experience">
+      <div class="sec-head"><h2>Опыт</h2></div>
+      <ol class="exp" id="exp"></ol>
+    </section>
+
+    <!-- Контакты -->
+    <section class="sec" id="contact">
+      <div class="card contact">
+        <div>
+          <h2>Контакты</h2>
+          <p class="text">Есть идея для сайта? Напиши — отвечу в течение дня.</p>
+        </div>
+        <a class="mail" id="mail" href="#"></a>
+        <ul class="socials" id="socials"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="f-name"></span>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+
+  <noscript><p class="wrap">Для работы сайта включи JavaScript.</p></noscript>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
