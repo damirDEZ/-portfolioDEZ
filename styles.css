@@ -208,6 +208,46 @@ a.tile:hover .go { transform: rotate(45deg); }
 .photo { box-shadow: 0 22px 44px -26px rgba(22, 23, 26, 0.5); }
 .photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); pointer-events: none; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1); }
+/* Ник вместо фото: хромированные буквы снизу вверх */
+.photo.nick {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #4a4d53 0%, #2c2e32 44%, #383a3f 60%, #1b1c1f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 22px 44px -22px rgba(0, 0, 0, 0.55);
+  container-type: size;
+}
+.nick-text {
+  position: relative;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 700 min(19cqh, 66cqw) / 1 "Syncopate", var(--font);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #8b8f95 0%, #f5f6f7 34%, #c1c4c8 52%, #fbfbfb 70%, #979ba0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+/* по буквам время от времени проходит блик */
+.nick-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(255, 255, 255, 0.95) 50%, transparent 60%) 0 0 / 100% 300% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 7s var(--ease) infinite;
+}
+@keyframes shine { 0%, 55% { background-position: 0 100%; } 100% { background-position: 0 0%; } }
+/* карточка шире, чем выше (планшет, телефон) — надпись горизонтально */
+@container (orientation: landscape) {
+  .nick-text { writing-mode: horizontal-tb; transform: none; font-size: min(15cqw, 46cqh); }
+  .nick-text::after { background-image: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, 0.95) 50%, transparent 60%); background-size: 300% 100%; animation-name: shine-x; }
+  .nick-text { background-image: linear-gradient(180deg, #8b8f95 0%, #f5f6f7 34%, #c1c4c8 52%, #fbfbfb 70%, #979ba0 100%); }
+}
+@keyframes shine-x { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
 .photo figcaption {
   position: absolute;
   left: 12px;
@@ -221,13 +261,14 @@ a.tile:hover .go { transform: rotate(45deg); }
 }
 
 /* Работы: продукты и игра — как иконки приложений в телефоне */
-.stack { flex: 1; display: grid; place-items: center; min-height: 170px; }
+.stack { flex: 1; display: grid; place-items: center; min-height: 170px; container-type: inline-size; }
 .dock {
-  --ico: clamp(64px, 8.2vw, 118px);
+  /* размер иконки — от ширины карточки, чтобы три иконки всегда помещались */
+  --ico: clamp(48px, min(22cqi, calc((100cqi - 44px) / 3.9)), 118px);
   display: flex;
   justify-content: center;
-  gap: clamp(14px, 2.4vw, 30px);
-  padding: clamp(14px, 1.8vw, 22px) clamp(16px, 2.2vw, 28px) clamp(12px, 1.4vw, 16px);
+  gap: calc(var(--ico) * 0.2);
+  padding: calc(var(--ico) * 0.18) calc(var(--ico) * 0.22) calc(var(--ico) * 0.14);
   border-radius: calc(var(--ico) * 0.42);
   background: rgba(255, 255, 255, 0.42);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 18px 40px -24px rgba(22, 30, 45, 0.45);
@@ -261,7 +302,7 @@ a.tile:hover .go { transform: rotate(45deg); }
 }
 .ico.word svg { width: 56%; fill: none; stroke: #6fe39a; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(111, 227, 154, 0.6)); }
 .ico.word b { font-size: calc(var(--ico) * 0.105); font-weight: 600; line-height: 1.15; letter-spacing: 0.07em; text-transform: uppercase; }
-.app-name { font-size: 13px; font-weight: 500; line-height: 1.25; text-align: center; letter-spacing: -0.01em; }
+.app-name { font-size: clamp(11px, calc(var(--ico) * 0.16), 13px); font-weight: 500; line-height: 1.25; text-align: center; letter-spacing: -0.01em; }
 a.tile:hover .app:nth-child(1) .ico { transform: translateY(-5px); }
 a.tile:hover .app:nth-child(2) .ico { transform: translateY(-5px); transition-delay: 0.05s; }
 a.tile:hover .app:nth-child(3) .ico { transform: translateY(-5px); transition-delay: 0.1s; }
@@ -684,7 +725,8 @@ a.tile:hover .app:nth-child(3) .ico { transform: translateY(-5px); transition-de
 /* ============ Адаптив ============ */
 @media (max-width: 960px) {
   .bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* узкая колонка слева — для фото/надписи рядом с «Обо мне» */
+    grid-template-columns: minmax(0, 0.44fr) minmax(0, 1fr);
     grid-auto-rows: minmax(220px, auto);
     grid-template-areas:
       "hero    hero"
@@ -723,14 +765,12 @@ a.tile:hover .app:nth-child(3) .ico { transform: translateY(-5px); transition-de
 }
 @media (max-width: 560px) {
   .bento {
-    grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: auto;
-    grid-template-areas: "hero" "photo" "works" "about" "exp" "contact";
     gap: 12px;
   }
   .tile { min-height: 180px; }
   .hero { min-height: 0; }
-  .photo { aspect-ratio: 4 / 3; min-height: 0; }
+  .photo { min-height: 200px; }
   .tile.works { min-height: 340px; }
 
   .about-grid { grid-template-columns: minmax(0, 1fr); }

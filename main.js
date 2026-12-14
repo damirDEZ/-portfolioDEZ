@@ -154,9 +154,12 @@
     set("#f-name", `© ${new Date().getFullYear()} ${name}`);
     set("#f-loc", S.location);
 
-    const photo = href(t(S.photo));
+    const photo = href(t(S.photo)), nick = t(S.nickname);
+    $("#photo").classList.toggle("nick", !photo && !!nick);
     $("#photo").innerHTML = photo
       ? `<img src="${photo}" alt="${esc(name)}">`
+      : nick
+      ? `<span class="nick-text" data-text="${esc(nick)}">${esc(nick)}</span>`
       : `<img src="assets/portrait-placeholder.svg" alt="">${S.draft ? `<figcaption>${esc(L.photo)}</figcaption>` : ""}`;
 
     /* «Работы» на главной: продукты и игра — как иконки приложений в телефоне */
