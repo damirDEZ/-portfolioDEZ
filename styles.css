@@ -108,11 +108,11 @@ a.tile:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 }
 a.tile:hover .go { transform: rotate(45deg); }
 .t-foot { margin-top: auto; display: grid; gap: 2px; font-size: 15px; }
-.t-foot b { font-weight: 600; font-size: clamp(17px, 1.6vw, 20px); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.t-foot b { font-weight: 600; font-size: clamp(16px, 1.4vw, 19px); letter-spacing: -0.02em; overflow-wrap: break-word; }
 
 /* Карточка с именем */
 .hero { justify-content: space-between; background: var(--c-hero); gap: 24px; }
-.hero h1 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; }
+.hero h1 { font-size: clamp(38px, 5.4vw, 76px); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; overflow-wrap: anywhere; }
 .role { margin-top: 10px; font-size: clamp(17px, 1.7vw, 21px); font-weight: 500; letter-spacing: -0.01em; }
 .hero .muted { max-width: 44ch; }
 .pill {
@@ -175,6 +175,10 @@ a.tile:hover .go { transform: rotate(45deg); }
 .mini:nth-child(1) { --x: -26%; --y: 6%; --rot: -7deg; }
 .mini:nth-child(2) { --x: 26%; --y: 6%; --rot: 7deg; }
 .mini:nth-child(3), .mini:only-child { --x: 0%; --y: -4%; --rot: 0deg; z-index: 1; }
+.mini:first-child:nth-last-child(2) { --x: -16%; --y: 6%; --rot: -6deg; }
+.mini:nth-child(2):last-child { --x: 12%; --y: -4%; --rot: 3deg; z-index: 1; }
+a.tile:hover .mini:first-child:nth-last-child(2) { --x: -24%; --rot: -9deg; }
+a.tile:hover .mini:nth-child(2):last-child { --x: 18%; --rot: 5deg; }
 a.tile:hover .mini:nth-child(1) { --x: -36%; --rot: -10deg; }
 a.tile:hover .mini:nth-child(2) { --x: 36%; --rot: 10deg; }
 a.tile:hover .mini:nth-child(3) { --y: -10%; }
@@ -204,6 +208,7 @@ a.tile:hover .mini:nth-child(3) { --y: -10%; }
 .t-list li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 12px; padding: 10px 0; border-top: 1px solid rgba(0, 0, 0, 0.12); font-size: 15px; }
 .t-list span { opacity: 0.62; }
 .t-list b { font-weight: 500; }
+.t-list small { display: block; font-size: 14px; font-weight: 400; opacity: 0.62; }
 
 .foot {
   max-width: 1240px;
@@ -357,7 +362,7 @@ a.tile:hover .mini:nth-child(3) { --y: -10%; }
 
 /* Опыт */
 .exp-list { display: grid; gap: 12px; }
-.exp-list li {
+.exp-list > li {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.5fr);
   gap: 8px 32px;
@@ -369,7 +374,11 @@ a.tile:hover .mini:nth-child(3) { --y: -10%; }
 .period { font-size: 14px; opacity: 0.62; }
 .exp-list h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
 .place { display: block; font-size: 15px; font-weight: 400; opacity: 0.62; letter-spacing: 0; }
-.exp-list p { opacity: 0.75; }
+.x-body { display: grid; gap: 14px; }
+.x-body p { opacity: 0.75; }
+.points { display: grid; gap: 10px; }
+.points li { position: relative; padding-left: 22px; }
+.points li::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
 
 /* Контакты */
 .mail {
@@ -378,7 +387,7 @@ a.tile:hover .mini:nth-child(3) { --y: -10%; }
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.05;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   border-bottom: 3px solid rgba(0, 0, 0, 0.15);
   padding-bottom: 6px;
   transition: border-color 0.2s;
@@ -416,8 +425,8 @@ a.tile:hover .mini:nth-child(3) { --y: -10%; }
   .tile.works { min-height: 380px; }
   .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .a-text { grid-column: 1 / -1; padding: 0 0 8px; }
-  .exp-list li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
-  .exp-list p { grid-column: 2; }
+  .exp-list > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .x-body { grid-column: 2; }
 }
 @media (max-width: 700px) {
   .works-grid { grid-template-columns: minmax(0, 1fr); }
@@ -439,8 +448,8 @@ a.tile:hover .mini:nth-child(3) { --y: -10%; }
   .tile.works { min-height: 340px; }
   .mini { width: 66%; }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .exp-list li { grid-template-columns: minmax(0, 1fr); }
-  .exp-list p { grid-column: 1; }
+  .exp-list > li { grid-template-columns: minmax(0, 1fr); }
+  .x-body { grid-column: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

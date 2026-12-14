@@ -18,6 +18,8 @@
   const C = S.contacts || {};
   const name = S.name || "";
   const wipCount = works.filter((w) => w.status === "wip").length;
+  /* почта с мягким переносом перед @, чтобы не рвалась посередине */
+  const mailHtml = (m) => esc(m).replace("@", "<wbr>@");
 
   /* ================= Главная ================= */
   $("#draft").hidden = !S.draft;
@@ -32,16 +34,17 @@
   const photo = href(S.photo);
   $("#photo").innerHTML = photo
     ? `<img src="${photo}" alt="${esc(name)}">`
-    : `<img src="assets/portrait-placeholder.svg" alt=""><figcaption>Здесь будет твоё фото</figcaption>`;
+    : `<img src="assets/portrait-placeholder.svg" alt="">${S.draft ? "<figcaption>Здесь будет твоё фото</figcaption>" : ""}`;
 
   const site = (w, i, cls) =>
     `<div class="${cls} v${i % 3}"><div class="bar"><i></i><i></i><i></i></div>` +
     `<div class="screen"><strong>${esc(w.title)}</strong><u></u><u></u><em></em></div></div>`;
 
-  /* веер из первых трёх работ; средняя (первая работа) — сверху */
-  const fan = works.slice(0, 3);
-  $("#t-stack").innerHTML = [fan[1], fan[2], fan[0]]
-    .map((w) => (w ? site(w, works.indexOf(w), "mini") : ""))
+  /* веер из первых работ; первая работа лежит сверху */
+  const order = works.length >= 3 ? [1, 2, 0] : works.length === 2 ? [1, 0] : [0];
+  $("#t-stack").innerHTML = order
+    .filter((i) => works[i])
+    .map((i) => site(works[i], i, "mini"))
     .join("");
   set(
     "#t-works",
@@ -52,9 +55,10 @@
   set("#t-about", A.lead);
   $("#t-exp").innerHTML = exp
     .slice(0, 3)
-    .map((x) => `<li><span>${esc(x.period)}</span><b>${esc(x.role)}</b></li>`)
+    .map((x) => `<li><span>${esc(x.period)}</span><b>${esc(x.role)}<small>${esc(x.place)}</small></b></li>`)
     .join("");
-  set("#t-mail", C.email || "Мои контакты");
+  if (C.email) $("#t-mail").innerHTML = mailHtml(C.email);
+  else set("#t-mail", "Мои контакты");
 
   /* ================= Работы ================= */
   $("#works-grid").innerHTML = works
@@ -128,7 +132,10 @@
       (x) => `<li>
         <span class="period">${esc(x.period)}</span>
         <h3>${esc(x.role)}<span class="place">${esc(x.place)}</span></h3>
-        <p>${esc(x.text)}</p>
+        <div class="x-body">
+          ${x.text ? `<p>${esc(x.text)}</p>` : ""}
+          ${x.points?.length ? `<ul class="points">${x.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+        </div>
       </li>`
     )
     .join("");
@@ -137,7 +144,7 @@
   const mail = $("#mail");
   const copy = $("#copy");
   if (C.email) {
-    mail.textContent = C.email;
+    mail.innerHTML = mailHtml(C.email);
     mail.href = `mailto:${C.email}`;
   } else {
     mail.hidden = true;
