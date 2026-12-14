@@ -21,8 +21,9 @@
       expSub: "Где и чем занимался.",
       skills: "Умею", tools: "Инструменты",
       live: "Работает", wip: "В работе", done: "Готово", dev: "В разработке", jump: "Разделы",
+      instead: "вместо", free: "бесплатно · открытый код", view: "Смотреть крупно",
       openSite: "Открыть сайт", code: "Код на GitHub",
-      still: "Кадр", prev: "Предыдущий кадр", next: "Следующий кадр", back: "Листать назад", fwd: "Листать вперёд",
+      still: "Кадр", prev: "Предыдущий кадр", next: "Следующий кадр",
       copy: "Скопировать почту", copied: "Скопировано ✓",
       noMail: "Мои контакты", empty: "Скоро здесь появятся работы.", photo: "Здесь будет твоё фото",
       proj: { one: "проект", few: "проекта", many: "проектов", other: "проекта" },
@@ -37,8 +38,9 @@
       expSub: "Where I've worked and what I did.",
       skills: "Skills", tools: "Tools",
       live: "Live", wip: "In progress", done: "Done", dev: "In development", jump: "Sections",
+      instead: "instead of", free: "free · open source", view: "View larger",
       openSite: "Open website", code: "Code on GitHub",
-      still: "Still", prev: "Previous image", next: "Next image", back: "Scroll back", fwd: "Scroll forward",
+      still: "Still", prev: "Previous image", next: "Next image",
       copy: "Copy email", copied: "Copied ✓",
       noMail: "My contacts", empty: "Projects coming soon.", photo: "Your photo goes here",
       proj: { one: "project", other: "projects" },
@@ -53,8 +55,9 @@
       expSub: "Де і чим займався.",
       skills: "Вмію", tools: "Інструменти",
       live: "Працює", wip: "У роботі", done: "Готово", dev: "У розробці", jump: "Розділи",
+      instead: "замість", free: "безкоштовно · відкритий код", view: "Дивитися крупно",
       openSite: "Відкрити сайт", code: "Код на GitHub",
-      still: "Кадр", prev: "Попередній кадр", next: "Наступний кадр", back: "Гортати назад", fwd: "Гортати вперед",
+      still: "Кадр", prev: "Попередній кадр", next: "Наступний кадр",
       copy: "Скопіювати пошту", copied: "Скопійовано ✓",
       noMail: "Мої контакти", empty: "Незабаром тут з'являться роботи.", photo: "Тут буде твоє фото",
       proj: { one: "проєкт", few: "проєкти", many: "проєктів", other: "проєкту" },
@@ -81,21 +84,25 @@
   const count = (n, k = "proj") => `${n} ${L[k][new Intl.PluralRules(lang).select(n)] || L[k].other}`;
 
   const W = S.works || {};
-  const P = W.products || {}, M = W.media || {}, D = W.dev || {};
+  const P = W.products || {}, M = W.media || {}, X = W.models || {}, D = W.dev || {};
   const products = P.items || [];
   const groups = M.groups || [];
+  const models = X.items || [];
   const devs = D.items || [];
   const videoCount = groups.reduce((n, g) => n + (g.videos || []).length, 0);
   /* "имя" → assets/media/папка/имя.расширение; путь с "/" остаётся как есть */
-  const media = (v, dir, ext) => { v = String(t(v) || ""); return href(v.includes("/") ? v : `assets/media/${dir}/${v}.${ext}`); };
+  const path = (v, dir, ext) => { v = String(t(v) || ""); return v && !v.includes("/") ? `assets/media/${dir}/${v}.${ext}` : v; };
+  const media = (v, dir, ext) => href(path(v, dir, ext));
   const exp = S.experience || [];
   const A = S.about || {};
   const C = S.contacts || {};
 
   const site = (w, i, cls) => {
-    const img = href(t(w.image));
+    const img = href(t(w.image)), logo = href(t(w.logo));
     return `<div class="${cls} v${i % 3}"><div class="bar"><i></i><i></i><i></i></div>` +
-      (img
+      (logo
+        ? `<div class="screen brand"><img src="${logo}" alt=""></div>`
+        : img
         ? `<img src="${img}" alt="" loading="lazy">`
         : `<div class="screen"><strong>${esc(t(w.title))}</strong><u></u><u></u><em></em></div>`) +
       `</div>`;
@@ -105,11 +112,11 @@
 
   /* галереи для просмотра фото: [{ title, srcs: [] }] */
   let galleries = [];
-  const photoGrid = (names, title) => {
+  const photoGrid = (names, title, layout) => {
     const srcs = (t(names) || []).map((n) => media(n, "img", "jpg")).filter(Boolean);
     if (!srcs.length) return "";
     const g = galleries.push({ title: t(title), srcs }) - 1;
-    return `<ul class="pgrid">${srcs
+    return `<ul class="pgrid${layout ? ` ${esc(layout)}` : ""}">${srcs
       .map((src, i) => `<li><button type="button" class="ph" data-g="${g}" data-i="${i}" aria-label="${esc(t(title))} — ${esc(L.still)} ${i + 1}"><img src="${src}" alt="" loading="lazy"></button></li>`)
       .join("")}</ul>`;
   };
@@ -154,9 +161,11 @@
       ? `<img src="${photo}" alt="${esc(name)}">`
       : `<img src="assets/portrait-placeholder.svg" alt="">${S.draft ? `<figcaption>${esc(L.photo)}</figcaption>` : ""}`;
 
-    /* веер из первых работ; первая работа лежит сверху */
-    const order = products.length >= 3 ? [1, 2, 0] : products.length === 2 ? [1, 0] : [0];
-    $("#t-stack").innerHTML = order.filter((i) => products[i]).map((i) => site(products[i], i, "mini")).join("");
+    /* веер: кадр игры спереди, логотипы продуктов по бокам */
+    const cover = devs.map((d) => t(d.cover) || (t(d.photos) || [])[0]).find(Boolean);
+    const fan = [cover && { image: path(cover, "img", "jpg") }, products[1], products[0]].filter(Boolean);
+    const order = fan.length >= 3 ? [1, 2, 0] : fan.length === 2 ? [1, 0] : [0];
+    $("#t-stack").innerHTML = order.map((i) => site(fan[i], fan[i].logo ? 0 : 1, "mini")).join("");
     const sum = [products.length && count(products.length), videoCount && count(videoCount, "vid")].filter(Boolean);
     set("#t-works", sum.length ? sum.join(" · ") : L.empty);
     set("#t-about", A.lead);
@@ -167,7 +176,7 @@
     if (C.email) $("#t-mail").innerHTML = mailHtml(C.email);
     else set("#t-mail", L.noMail);
 
-    /* --- работы: три раздела --- */
+    /* --- работы: продукты, видео и фото, 3D, в разработке --- */
     galleries = [];
     const secs = [];
 
@@ -176,11 +185,15 @@
         const title = t(w.title);
         const url = href(t(w.url)), repo = href(t(w.repo));
         const main = url || repo;
-        const img = href(t(w.image));
-        const visual = img ? `<img src="${img}" alt="${esc(title)}" loading="lazy">` : site(w, i, "site");
+        const img = href(t(w.image)), logo = href(t(w.logo));
+        const domain = url ? url.replace(/^https?:\/\//i, "").replace(/\/$/, "") : "";
+        const visual = logo
+          ? `<img class="logo" src="${logo}" alt="${esc(title)}" loading="lazy">${domain ? `<span class="domain">${domain}</span>` : ""}`
+          : img ? `<img src="${img}" alt="${esc(title)}" loading="lazy">` : site(w, i, "site");
+        const cls = logo ? "shot brand" : "shot";
         const shot = main
-          ? `<a class="shot" href="${main}"${ext(main)} tabindex="-1" aria-hidden="true">${visual}</a>`
-          : `<div class="shot" aria-hidden="true">${visual}</div>`;
+          ? `<a class="${cls}" href="${main}"${ext(main)} tabindex="-1" aria-hidden="true">${visual}</a>`
+          : `<div class="${cls}" aria-hidden="true">${visual}</div>`;
         const links = [
           url && `<a href="${url}"${ext(url)}>${esc(L.openSite)} ↗</a>`,
           repo && `<a href="${repo}"${ext(repo)}>${esc(L.code)} ↗</a>`,
@@ -201,26 +214,32 @@
     }
 
     if (groups.length) {
-      const html = groups.map((g, gi) => {
+      const html = groups.map((g) => {
         const vids = g.videos || [];
         const tall = vids.filter((v) => v.tall).map(vidItem).join("");
         const wide = vids.filter((v) => !v.tall).map(vidItem).join("");
-        const reelId = `reel-${gi}`;
-        const arrows = vids.filter((v) => v.tall).length > 2
-          ? `<div class="r-nav"><button type="button" class="r-btn" data-reel="${reelId}" data-dir="-1" aria-label="${esc(L.back)}">←</button><button type="button" class="r-btn" data-reel="${reelId}" data-dir="1" aria-label="${esc(L.fwd)}">→</button></div>`
-          : "";
         return `<article class="group">
           <div class="g-head">
             <div><h4>${esc(t(g.title))}</h4>${t(g.meta) ? `<p class="g-meta">${esc(t(g.meta))}</p>` : ""}</div>
-            ${arrows}
           </div>
           ${t(g.text) ? `<p class="g-text">${esc(t(g.text))}</p>` : ""}
-          ${tall ? `<ul class="reel" id="${reelId}">${tall}</ul>` : ""}
+          ${tall ? `<ul class="vgrid tall">${tall}</ul>` : ""}
           ${wide ? `<ul class="vgrid">${wide}</ul>` : ""}
-          ${photoGrid(g.photos, g.title)}
+          ${photoGrid(g.photos, g.title, g.layout)}
         </article>`;
       });
       secs.push({ id: "media", sec: M, n: videoCount || groups.length, html: `<div class="groups">${html.join("")}</div>` });
+    }
+
+    const shown = models.filter((m) => path(m.image, "3d", "jpg"));
+    if (shown.length) {
+      const g = galleries.push({ title: t(X.title), srcs: shown.map((m) => media(m.image, "3d", "jpg")) }) - 1;
+      const html = shown.map((m, i) => `<li class="model">
+          <button type="button" class="ph" data-g="${g}" data-i="${i}" aria-label="${esc(t(m.title))} — ${esc(L.view)}"><img src="${media(m.image, "3d", "jpg")}" alt="" loading="lazy"></button>
+          <h4>${esc(t(m.title))}</h4>
+          ${t(m.text) ? `<p>${esc(t(m.text))}</p>` : ""}
+        </li>`);
+      secs.push({ id: "models", sec: X, n: shown.length, html: `<ul class="mgrid">${html.join("")}</ul>` });
     }
 
     if (devs.length) {
@@ -255,6 +274,14 @@
     $("#a-skills").innerHTML = list(A.skills).map((s) => `<li>${esc(s)}</li>`).join("");
     $("#a-tools").innerHTML = list(A.tools).map((s) => `<li>${esc(s)}</li>`).join("");
     ["#a-skills", "#a-tools"].forEach((id) => { $(id).closest(".box").hidden = !$(id).children.length; });
+    const K = A.artcraft || {}, apps = K.apps || [];
+    $("#a-craft").hidden = !t(K.title);
+    set("#a-craft-h", K.title);
+    set("#a-craft-badge", L.free);
+    set("#a-craft-text", K.text);
+    $("#a-apps").innerHTML = apps
+      .map((a) => `<li><span class="mono" aria-hidden="true">${esc(t(a.mono) || String(t(a.name)).slice(0, 2))}</span><b>${esc(t(a.name))}</b><span class="does">${esc(t(a.does))}</span>${t(a.like) ? `<small>${esc(L.instead)} ${esc(t(a.like))}</small>` : ""}</li>`)
+      .join("");
 
     /* --- опыт --- */
     $("#exp").innerHTML = exp
@@ -299,13 +326,6 @@
   });
 
   $("#works-body").addEventListener("click", (e) => {
-    /* стрелки ленты вертикальных роликов */
-    const r = e.target.closest(".r-btn");
-    if (r) {
-      const reel = document.getElementById(r.dataset.reel);
-      reel?.scrollBy({ left: +r.dataset.dir * reel.clientWidth * 0.8, behavior: smooth() });
-      return;
-    }
     const ph = e.target.closest(".ph");
     if (ph) lbOpen(+ph.dataset.g, +ph.dataset.i, ph);
   });

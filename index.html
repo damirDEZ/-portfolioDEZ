@@ -8,7 +8,7 @@
   <meta property="og:title" content="Damir Mamedkhanov — портфолио">
   <meta property="og:description" content="Technical Product Manager и AI-разработчик: проекты, опыт и контакты.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#e9e9e6">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,23 +32,23 @@
     <figure class="tile photo" id="photo"></figure>
 
     <a class="tile works" href="#works" data-open="works">
-      <div class="t-head"><h2 data-i18n="works"></h2><span class="go" aria-hidden="true">↗</span></div>
+      <div class="t-head"><h2 data-num="01" data-i18n="works"></h2><span class="go" aria-hidden="true">↗</span></div>
       <div class="stack" id="t-stack" aria-hidden="true"></div>
       <p class="t-foot" id="t-works"></p>
     </a>
 
     <a class="tile about" href="#about" data-open="about">
-      <div class="t-head"><h2 data-i18n="about"></h2><span class="go" aria-hidden="true">↗</span></div>
+      <div class="t-head"><h2 data-num="02" data-i18n="about"></h2><span class="go" aria-hidden="true">↗</span></div>
       <p class="t-text" id="t-about"></p>
     </a>
 
     <a class="tile exp" href="#experience" data-open="experience">
-      <div class="t-head"><h2 data-i18n="experience"></h2><span class="go" aria-hidden="true">↗</span></div>
+      <div class="t-head"><h2 data-num="03" data-i18n="experience"></h2><span class="go" aria-hidden="true">↗</span></div>
       <ul class="t-list" id="t-exp"></ul>
     </a>
 
     <a class="tile contact" href="#contact" data-open="contact">
-      <div class="t-head"><h2 data-i18n="contact"></h2><span class="go" aria-hidden="true">↗</span></div>
+      <div class="t-head"><h2 data-num="04" data-i18n="contact"></h2><span class="go" aria-hidden="true">↗</span></div>
       <p class="t-foot"><span class="muted" data-i18n="write"></span><b id="t-mail"></b></p>
     </a>
   </main>
@@ -66,7 +66,7 @@
   <section class="panel works" id="p-works" role="dialog" aria-modal="true" aria-labelledby="pt-works" hidden>
     <div class="p-bar"><button class="close" type="button">✕</button></div>
     <div class="p-in">
-      <h2 class="p-title" id="pt-works" data-i18n="works"></h2>
+      <h2 class="p-title" id="pt-works" data-num="01" data-i18n="works"></h2>
       <p class="p-sub" data-i18n="worksSub"></p>
       <nav class="filters jump" id="jump"></nav>
       <div id="works-body"></div>
@@ -76,20 +76,25 @@
   <section class="panel about" id="p-about" role="dialog" aria-modal="true" aria-labelledby="pt-about" hidden>
     <div class="p-bar"><button class="close" type="button">✕</button></div>
     <div class="p-in">
-      <h2 class="p-title" id="pt-about" data-i18n="about"></h2>
+      <h2 class="p-title" id="pt-about" data-num="02" data-i18n="about"></h2>
       <p class="lead" id="a-lead"></p>
       <div class="about-grid">
         <div class="a-text" id="a-text"></div>
         <div class="box"><h3 data-i18n="skills"></h3><ul class="chips" id="a-skills"></ul></div>
         <div class="box"><h3 data-i18n="tools"></h3><ul class="chips" id="a-tools"></ul></div>
       </div>
+      <section class="craft" id="a-craft" aria-labelledby="a-craft-h" hidden>
+        <div class="craft-head"><h3 id="a-craft-h"></h3><span class="craft-badge" id="a-craft-badge"></span></div>
+        <p class="craft-text" id="a-craft-text"></p>
+        <ul class="apps" id="a-apps"></ul>
+      </section>
     </div>
   </section>
 
   <section class="panel exp" id="p-experience" role="dialog" aria-modal="true" aria-labelledby="pt-exp" hidden>
     <div class="p-bar"><button class="close" type="button">✕</button></div>
     <div class="p-in">
-      <h2 class="p-title" id="pt-exp" data-i18n="experience"></h2>
+      <h2 class="p-title" id="pt-exp" data-num="03" data-i18n="experience"></h2>
       <p class="p-sub" data-i18n="expSub"></p>
       <ol class="exp-list" id="exp"></ol>
     </div>
@@ -98,7 +103,7 @@
   <section class="panel contact" id="p-contact" role="dialog" aria-modal="true" aria-labelledby="pt-contact" hidden>
     <div class="p-bar"><button class="close" type="button">✕</button></div>
     <div class="p-in">
-      <h2 class="p-title" id="pt-contact" data-i18n="contact"></h2>
+      <h2 class="p-title" id="pt-contact" data-num="04" data-i18n="contact"></h2>
       <p class="p-sub" id="c-note"></p>
       <a class="mail" id="mail" href="#"></a>
       <div class="c-actions">
