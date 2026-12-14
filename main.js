@@ -17,42 +17,48 @@
       draft: "Черновик: тексты и работы — примеры. Замени их в файле content.js и поставь draft: false.",
       works: "Работы", about: "Обо мне", experience: "Опыт", contact: "Контакты",
       open: "открыть", close: "Закрыть", write: "Написать",
-      worksSub: "Сайты и проекты — готовые и те, над которыми работаю сейчас.",
+      worksSub: "Продукты, видео и проекты, над которыми работаю сейчас.",
       expSub: "Где и чем занимался.",
       skills: "Умею", tools: "Инструменты",
-      all: "Все", wip: "В работе", done: "Готово", inWork: "в работе", filter: "Фильтр работ",
+      live: "Работает", wip: "В работе", done: "Готово", dev: "В разработке", jump: "Разделы",
       openSite: "Открыть сайт", code: "Код на GitHub",
+      still: "Кадр", prev: "Предыдущий кадр", next: "Следующий кадр", back: "Листать назад", fwd: "Листать вперёд",
       copy: "Скопировать почту", copied: "Скопировано ✓",
       noMail: "Мои контакты", empty: "Скоро здесь появятся работы.", photo: "Здесь будет твоё фото",
       proj: { one: "проект", few: "проекта", many: "проектов", other: "проекта" },
+      vid: { other: "видео" },
     },
     en: {
       title: "portfolio",
       draft: "Draft: texts and projects are examples. Replace them in content.js and set draft: false.",
       works: "Work", about: "About", experience: "Experience", contact: "Contact",
       open: "open", close: "Close", write: "Email me",
-      worksSub: "Websites and projects — finished ones and what I'm working on now.",
+      worksSub: "Products, videos and projects I'm working on right now.",
       expSub: "Where I've worked and what I did.",
       skills: "Skills", tools: "Tools",
-      all: "All", wip: "In progress", done: "Done", inWork: "in progress", filter: "Filter projects",
+      live: "Live", wip: "In progress", done: "Done", dev: "In development", jump: "Sections",
       openSite: "Open website", code: "Code on GitHub",
+      still: "Still", prev: "Previous image", next: "Next image", back: "Scroll back", fwd: "Scroll forward",
       copy: "Copy email", copied: "Copied ✓",
       noMail: "My contacts", empty: "Projects coming soon.", photo: "Your photo goes here",
       proj: { one: "project", other: "projects" },
+      vid: { one: "video", other: "videos" },
     },
     uk: {
       title: "портфоліо",
       draft: "Чернетка: тексти й роботи — приклади. Заміни їх у файлі content.js і постав draft: false.",
       works: "Роботи", about: "Про мене", experience: "Досвід", contact: "Контакти",
       open: "відкрити", close: "Закрити", write: "Написати",
-      worksSub: "Сайти та проєкти — готові й ті, над якими працюю зараз.",
+      worksSub: "Продукти, відео та проєкти, над якими працюю зараз.",
       expSub: "Де і чим займався.",
       skills: "Вмію", tools: "Інструменти",
-      all: "Усі", wip: "У роботі", done: "Готово", inWork: "у роботі", filter: "Фільтр робіт",
+      live: "Працює", wip: "У роботі", done: "Готово", dev: "У розробці", jump: "Розділи",
       openSite: "Відкрити сайт", code: "Код на GitHub",
+      still: "Кадр", prev: "Попередній кадр", next: "Наступний кадр", back: "Гортати назад", fwd: "Гортати вперед",
       copy: "Скопіювати пошту", copied: "Скопійовано ✓",
       noMail: "Мої контакти", empty: "Незабаром тут з'являться роботи.", photo: "Тут буде твоє фото",
       proj: { one: "проєкт", few: "проєкти", many: "проєктів", other: "проєкту" },
+      vid: { other: "відео" },
     },
   };
   const LANGS = Object.keys(UI);
@@ -72,31 +78,60 @@
   const t = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] ?? v.ru ?? v.en ?? "" : v ?? "");
   const list = (v) => { const x = t(v); return (Array.isArray(x) ? x : x ? [x] : []).map(t); };
   const set = (sel, v) => { const el = $(sel); if (el) el.textContent = t(v); };
-  const count = (n) => `${n} ${L.proj[new Intl.PluralRules(lang).select(n)] || L.proj.other}`;
+  const count = (n, k = "proj") => `${n} ${L[k][new Intl.PluralRules(lang).select(n)] || L[k].other}`;
 
-  const works = S.works || [];
+  const W = S.works || {};
+  const P = W.products || {}, M = W.media || {}, D = W.dev || {};
+  const products = P.items || [];
+  const groups = M.groups || [];
+  const devs = D.items || [];
+  const videoCount = groups.reduce((n, g) => n + (g.videos || []).length, 0);
+  /* "имя" → assets/media/папка/имя.расширение; путь с "/" остаётся как есть */
+  const media = (v, dir, ext) => { v = String(t(v) || ""); return href(v.includes("/") ? v : `assets/media/${dir}/${v}.${ext}`); };
   const exp = S.experience || [];
   const A = S.about || {};
   const C = S.contacts || {};
 
-  const site = (w, i, cls) =>
-    `<div class="${cls} v${i % 3}"><div class="bar"><i></i><i></i><i></i></div>` +
-    `<div class="screen"><strong>${esc(t(w.title))}</strong><u></u><u></u><em></em></div></div>`;
-
-  let filters = [];
-  let cards = [];
-  const show = (f) => {
-    cards.forEach((c, i) => { c.hidden = !f.test(works[i]); c.classList.remove("wide"); });
-    const vis = cards.filter((c) => !c.hidden);
-    /* 2 колонки: при нечётном числе первая карточка во всю ширину — без дыр в сетке */
-    if (vis.length % 2) vis[0].classList.add("wide");
+  const site = (w, i, cls) => {
+    const img = href(t(w.image));
+    return `<div class="${cls} v${i % 3}"><div class="bar"><i></i><i></i><i></i></div>` +
+      (img
+        ? `<img src="${img}" alt="" loading="lazy">`
+        : `<div class="screen"><strong>${esc(t(w.title))}</strong><u></u><u></u><em></em></div>`) +
+      `</div>`;
   };
+  const tagList = (v) => { const x = list(v).map((s) => `<li>${esc(s)}</li>`).join(""); return x ? `<ul class="tags">${x}</ul>` : ""; };
+  const pill = (st) => `<span class="pill ${esc(st)}">${esc(L[st] || L.done)}</span>`;
+
+  /* галереи для просмотра фото: [{ title, srcs: [] }] */
+  let galleries = [];
+  const photoGrid = (names, title) => {
+    const srcs = (t(names) || []).map((n) => media(n, "img", "jpg")).filter(Boolean);
+    if (!srcs.length) return "";
+    const g = galleries.push({ title: t(title), srcs }) - 1;
+    return `<ul class="pgrid">${srcs
+      .map((src, i) => `<li><button type="button" class="ph" data-g="${g}" data-i="${i}" aria-label="${esc(t(title))} — ${esc(L.still)} ${i + 1}"><img src="${src}" alt="" loading="lazy"></button></li>`)
+      .join("")}</ul>`;
+  };
+  const vidItem = (v) => {
+    const src = media(v.video, "video", "mp4");
+    if (!src) return "";
+    const poster = v.poster ? media(v.poster, "poster", "jpg") : media(v.video, "poster", "jpg");
+    const title = t(v.title);
+    return `<li class="vid">
+      <video src="${src}" poster="${poster}" controls playsinline preload="none" aria-label="${esc(title)}"></video>
+      <p class="v-cap"><b>${esc(title)}</b>${v.time ? `<span>${esc(t(v.time))}</span>` : ""}</p>
+      ${t(v.text) ? `<p class="v-text">${esc(t(v.text))}</p>` : ""}
+    </li>`;
+  };
+  const secHead = (id, sec, n) =>
+    `<div class="sec-head"><h3 class="sec-title" id="${id}-h" tabindex="-1">${esc(t(sec.title))}</h3><span class="sec-n">${n}</span></div>` +
+    (t(sec.sub) ? `<p class="sec-sub">${esc(t(sec.sub))}</p>` : "");
 
   /* ================= Сборка страницы на текущем языке ================= */
   const render = () => {
     L = UI[lang];
     const name = t(S.name);
-    const wipCount = works.filter((w) => w.status === "wip").length;
 
     document.documentElement.lang = lang;
     if (name) document.title = `${name} — ${L.title}`;
@@ -120,9 +155,10 @@
       : `<img src="assets/portrait-placeholder.svg" alt="">${S.draft ? `<figcaption>${esc(L.photo)}</figcaption>` : ""}`;
 
     /* веер из первых работ; первая работа лежит сверху */
-    const order = works.length >= 3 ? [1, 2, 0] : works.length === 2 ? [1, 0] : [0];
-    $("#t-stack").innerHTML = order.filter((i) => works[i]).map((i) => site(works[i], i, "mini")).join("");
-    set("#t-works", works.length ? `${count(works.length)}${wipCount ? ` · ${wipCount} ${L.inWork}` : ""}` : L.empty);
+    const order = products.length >= 3 ? [1, 2, 0] : products.length === 2 ? [1, 0] : [0];
+    $("#t-stack").innerHTML = order.filter((i) => products[i]).map((i) => site(products[i], i, "mini")).join("");
+    const sum = [products.length && count(products.length), videoCount && count(videoCount, "vid")].filter(Boolean);
+    set("#t-works", sum.length ? sum.join(" · ") : L.empty);
     set("#t-about", A.lead);
     $("#t-exp").innerHTML = exp
       .slice(0, 3)
@@ -131,55 +167,87 @@
     if (C.email) $("#t-mail").innerHTML = mailHtml(C.email);
     else set("#t-mail", L.noMail);
 
-    /* --- работы --- */
-    $("#works-grid").innerHTML =
-      works
-        .map((w, i) => {
-          const wip = w.status === "wip";
-          const title = t(w.title);
-          const url = href(t(w.url)), repo = href(t(w.repo)), img = href(t(w.image));
-          const main = url || repo;
-          const visual = img ? `<img src="${img}" alt="${esc(title)}" loading="lazy">` : site(w, i, "site");
-          const shot = main
-            ? `<a class="shot" href="${main}"${ext(main)} tabindex="-1" aria-hidden="true">${visual}</a>`
-            : `<div class="shot" aria-hidden="true">${visual}</div>`;
-          const links = [
-            url && `<a href="${url}"${ext(url)}>${esc(L.openSite)} ↗</a>`,
-            repo && `<a href="${repo}"${ext(repo)}>${esc(L.code)} ↗</a>`,
-          ].filter(Boolean).join("");
-          const tags = list(w.tags).map((x) => `<li>${esc(x)}</li>`).join("");
-          return `<article class="work">
-            ${shot}
-            <div class="w-body">
-              <div class="w-title"><h3>${esc(title)}</h3><span class="year">${esc(t(w.year))}</span></div>
-              <p class="w-desc">${esc(t(w.description))}</p>
-            </div>
-            <div class="w-foot">
-              <span class="pill ${wip ? "wip" : ""}">${esc(wip ? L.wip : L.done)}</span>
-              ${tags ? `<ul class="tags">${tags}</ul>` : ""}
-            </div>
-            ${links ? `<div class="links">${links}</div>` : ""}
-          </article>`;
-        })
-        .join("") || `<p class="p-sub">${esc(L.empty)}</p>`;
+    /* --- работы: три раздела --- */
+    galleries = [];
+    const secs = [];
 
-    /* фильтры: Все · разделы · В работе */
-    const cats = [...new Set(works.map((w) => t(w.category)).filter(Boolean))];
-    filters = [
-      { label: L.all, test: () => true },
-      ...cats.map((c) => ({ label: c, test: (w) => t(w.category) === c })),
-      { label: L.wip, test: (w) => w.status === "wip" },
-    ].filter((f, i) => i === 0 || works.some(f.test));
-    const fbox = $("#filters");
-    fbox.setAttribute("aria-label", L.filter);
-    fbox.innerHTML =
-      works.length > 1
-        ? filters
-            .map((f, i) => `<button type="button" id="filter-${i}" data-i="${i}" aria-pressed="${i === 0}">${esc(f.label)}<small>${works.filter(f.test).length}</small></button>`)
-            .join("")
-        : "";
-    cards = $$(".work");
-    if (cards.length) show(filters[0]);
+    if (products.length) {
+      const cards = products.map((w, i) => {
+        const title = t(w.title);
+        const url = href(t(w.url)), repo = href(t(w.repo));
+        const main = url || repo;
+        const img = href(t(w.image));
+        const visual = img ? `<img src="${img}" alt="${esc(title)}" loading="lazy">` : site(w, i, "site");
+        const shot = main
+          ? `<a class="shot" href="${main}"${ext(main)} tabindex="-1" aria-hidden="true">${visual}</a>`
+          : `<div class="shot" aria-hidden="true">${visual}</div>`;
+        const links = [
+          url && `<a href="${url}"${ext(url)}>${esc(L.openSite)} ↗</a>`,
+          repo && `<a href="${repo}"${ext(repo)}>${esc(L.code)} ↗</a>`,
+        ].filter(Boolean).join("");
+        /* 2 колонки: при нечётном числе первая карточка во всю ширину — без дыр в сетке */
+        const wide = i === 0 && products.length % 2 ? " wide" : "";
+        return `<article class="work${wide}">
+          ${shot}
+          <div class="w-body">
+            <div class="w-title"><h4>${esc(title)}</h4><span class="year">${esc(t(w.year))}</span></div>
+            <p class="w-desc">${esc(t(w.description))}</p>
+          </div>
+          <div class="w-foot">${pill(w.status || "done")}${tagList(w.tags)}</div>
+          ${links ? `<div class="links">${links}</div>` : ""}
+        </article>`;
+      });
+      secs.push({ id: "products", sec: P, n: products.length, html: `<div class="works-grid">${cards.join("")}</div>` });
+    }
+
+    if (groups.length) {
+      const html = groups.map((g, gi) => {
+        const vids = g.videos || [];
+        const tall = vids.filter((v) => v.tall).map(vidItem).join("");
+        const wide = vids.filter((v) => !v.tall).map(vidItem).join("");
+        const reelId = `reel-${gi}`;
+        const arrows = vids.filter((v) => v.tall).length > 2
+          ? `<div class="r-nav"><button type="button" class="r-btn" data-reel="${reelId}" data-dir="-1" aria-label="${esc(L.back)}">←</button><button type="button" class="r-btn" data-reel="${reelId}" data-dir="1" aria-label="${esc(L.fwd)}">→</button></div>`
+          : "";
+        return `<article class="group">
+          <div class="g-head">
+            <div><h4>${esc(t(g.title))}</h4>${t(g.meta) ? `<p class="g-meta">${esc(t(g.meta))}</p>` : ""}</div>
+            ${arrows}
+          </div>
+          ${t(g.text) ? `<p class="g-text">${esc(t(g.text))}</p>` : ""}
+          ${tall ? `<ul class="reel" id="${reelId}">${tall}</ul>` : ""}
+          ${wide ? `<ul class="vgrid">${wide}</ul>` : ""}
+          ${photoGrid(g.photos, g.title)}
+        </article>`;
+      });
+      secs.push({ id: "media", sec: M, n: videoCount || groups.length, html: `<div class="groups">${html.join("")}</div>` });
+    }
+
+    if (devs.length) {
+      const html = devs.map((d) => {
+        const url = href(t(d.url));
+        return `<article class="group dev">
+          <div class="g-head">
+            <div><h4>${esc(t(d.title))}</h4>${t(d.note) ? `<p class="g-meta">${esc(t(d.note))}</p>` : ""}</div>
+            ${pill(d.status || "dev")}
+          </div>
+          <p class="g-text">${esc(t(d.description))}</p>
+          ${tagList(d.tags)}
+          ${photoGrid(d.photos, d.title)}
+          ${url ? `<div class="links"><a href="${url}"${ext(url)}>${esc(L.openSite)} ↗</a></div>` : ""}
+        </article>`;
+      });
+      secs.push({ id: "dev", sec: D, n: devs.length, html: `<div class="groups">${html.join("")}</div>` });
+    }
+
+    $("#works-body").innerHTML =
+      secs.map((x) => `<section class="w-sec" id="sec-${x.id}" aria-labelledby="sec-${x.id}-h">${secHead(`sec-${x.id}`, x.sec, x.n)}${x.html}</section>`).join("") ||
+      `<p class="p-sub">${esc(L.empty)}</p>`;
+    const jump = $("#jump");
+    jump.setAttribute("aria-label", L.jump);
+    jump.innerHTML = secs.length > 1
+      ? secs.map((x) => `<a href="#works" data-jump="sec-${x.id}">${esc(t(x.sec.title))}<small>${x.n}</small></a>`).join("")
+      : "";
 
     /* --- обо мне --- */
     set("#a-lead", A.lead);
@@ -218,12 +286,67 @@
   };
 
   /* ================= События ================= */
-  $("#filters").addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    $$("#filters button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    show(filters[+b.dataset.i]);
+  const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
+  /* переход к разделу внутри «Работ» */
+  $("#jump").addEventListener("click", (e) => {
+    const a = e.target.closest("[data-jump]");
+    if (!a) return;
+    e.preventDefault();
+    const sec = document.getElementById(a.dataset.jump);
+    sec?.scrollIntoView({ behavior: smooth(), block: "start" });
+    sec?.querySelector(".sec-title")?.focus({ preventScroll: true });
   });
+
+  $("#works-body").addEventListener("click", (e) => {
+    /* стрелки ленты вертикальных роликов */
+    const r = e.target.closest(".r-btn");
+    if (r) {
+      const reel = document.getElementById(r.dataset.reel);
+      reel?.scrollBy({ left: +r.dataset.dir * reel.clientWidth * 0.8, behavior: smooth() });
+      return;
+    }
+    const ph = e.target.closest(".ph");
+    if (ph) lbOpen(+ph.dataset.g, +ph.dataset.i, ph);
+  });
+
+  /* играет только один ролик */
+  document.addEventListener("play", (e) => {
+    $$("video").forEach((v) => { if (v !== e.target) v.pause(); });
+  }, true);
+
+  /* ---------- просмотр фото ---------- */
+  const lb = $("#lb");
+  let lbG = 0, lbI = 0, lbFrom = null;
+  const lbShow = () => {
+    const g = galleries[lbG];
+    if (!g) return;
+    lbI = (lbI + g.srcs.length) % g.srcs.length;
+    $("#lb-img").src = g.srcs[lbI];
+    $("#lb-img").alt = `${g.title} — ${L.still} ${lbI + 1}`;
+    $("#lb-cap").textContent = `${g.title} · ${lbI + 1} / ${g.srcs.length}`;
+    $("#lb-prev").hidden = $("#lb-next").hidden = g.srcs.length < 2;
+  };
+  const lbOpen = (g, i, from) => {
+    lbG = g; lbI = i; lbFrom = from;
+    lb.setAttribute("aria-label", galleries[g]?.title || "");
+    $("#lb-x").setAttribute("aria-label", L.close);
+    $("#lb-prev").setAttribute("aria-label", L.prev);
+    $("#lb-next").setAttribute("aria-label", L.next);
+    lbShow();
+    lb.hidden = false;
+    if (cur) cur.panel.inert = true;
+    $("#lb-x").focus({ preventScroll: true });
+  };
+  const lbClose = () => {
+    lb.hidden = true;
+    if (cur) cur.panel.inert = false;
+    lbFrom?.focus({ preventScroll: true });
+  };
+  $("#lb-x").addEventListener("click", lbClose);
+  $("#lb-prev").addEventListener("click", () => { lbI--; lbShow(); });
+  $("#lb-next").addEventListener("click", () => { lbI++; lbShow(); });
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-fig")) lbClose(); });
 
   const copy = $("#copy");
   copy.addEventListener("click", async () => {
@@ -286,6 +409,7 @@
     if (!cur) return;
     const { panel, card } = cur;
     cur = null;
+    panel.querySelectorAll("video").forEach((v) => v.pause());
     document.body.classList.remove("lock");
     home.inert = foot.inert = false;
     if (animate && motion(card)) {
@@ -312,7 +436,21 @@
 
   addEventListener("hashchange", () => { pushed = true; route(true); });
   $$(".close").forEach((b) => b.addEventListener("click", close));
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && cur) close(); });
+  addEventListener("keydown", (e) => {
+    if (!lb.hidden) {
+      if (e.key === "Escape") lbClose();
+      else if (e.key === "ArrowLeft") { lbI--; lbShow(); }
+      else if (e.key === "ArrowRight") { lbI++; lbShow(); }
+      else if (e.key === "Tab") { /* фокус не уходит из просмотра */
+        const f = [...lb.querySelectorAll("button:not([hidden])")];
+        const k = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+      return;
+    }
+    if (e.key === "Escape" && cur) close();
+  });
 
   render();
   route(false);
