@@ -185,13 +185,51 @@ window.SITE = {
 
     // 3D — модели. Картинка: assets/media/3d/ИМЯ.jpg → image: "assets/media/3d/ИМЯ.jpg".
     models: {
-      title: "3D",
+      title: { ru: "3D-проекты", en: "3D projects", uk: "3D-проєкти" },
       sub: {
         ru: "Предметы для нашей игры: каждый собран кодом в Blender, без готовых моделей.",
         en: "Props for our game: each one built with code in Blender, no stock models.",
         uk: "Предмети для нашої гри: кожен зібраний кодом у Blender, без готових моделей.",
       },
-      items: [],
+      // image: файл assets/media/3d/ИМЯ.jpg (4:3)
+      items: [
+        {
+          title: { ru: "Полевой планшет", en: "Field tablet", uk: "Польовий планшет" },
+          text: {
+            ru: "Защищённый корпус, резиновые углы, физические кнопки и сканер отпечатка.",
+            en: "Rugged shell, rubber corners, physical keys and a fingerprint pad.",
+            uk: "Захищений корпус, гумові кути, фізичні кнопки й сканер відбитка.",
+          },
+          image: "tablet",
+        },
+        {
+          title: { ru: "Рация", en: "Radio", uk: "Рація" },
+          text: {
+            ru: "Светящийся экран частот, клавиатура, кнопка PTT и антенна.",
+            en: "Glowing frequency display, keypad, PTT button and antenna.",
+            uk: "Екран частот, що світиться, клавіатура, кнопка PTT і антена.",
+          },
+          image: "radio",
+        },
+        {
+          title: { ru: "Видеокамера", en: "Camcorder", uk: "Відеокамера" },
+          text: {
+            ru: "Камера в духе 90-х: ею игроки снимают всё, что видят на станции.",
+            en: "A 90s-style camcorder: players film everything they see on the station.",
+            uk: "Камера в дусі 90-х: нею гравці знімають усе, що бачать на станції.",
+          },
+          image: "videocamera",
+        },
+        {
+          title: { ru: "Фонарик", en: "Flashlight", uk: "Ліхтарик" },
+          text: {
+            ru: "Тяжёлый фонарь с широкой линзой — главный свет в тёмных коридорах.",
+            en: "A heavy torch with a wide lens — the main light in dark corridors.",
+            uk: "Важкий ліхтар із широкою лінзою — головне світло в темних коридорах.",
+          },
+          image: "flashlight",
+        },
+      ],
     },
 
     // В РАЗРАБОТКЕ — незаконченные проекты. note — подпись мелким шрифтом.
