@@ -98,11 +98,9 @@
   const C = S.contacts || {};
 
   const site = (w, i, cls) => {
-    const img = href(t(w.image)), logo = href(t(w.logo));
+    const img = href(t(w.image));
     return `<div class="${cls} v${i % 3}"><div class="bar"><i></i><i></i><i></i></div>` +
-      (logo
-        ? `<div class="screen brand"><img src="${logo}" alt=""></div>`
-        : img
+      (img
         ? `<img src="${img}" alt="" loading="lazy">`
         : `<div class="screen"><strong>${esc(t(w.title))}</strong><u></u><u></u><em></em></div>`) +
       `</div>`;
@@ -161,11 +159,17 @@
       ? `<img src="${photo}" alt="${esc(name)}">`
       : `<img src="assets/portrait-placeholder.svg" alt="">${S.draft ? `<figcaption>${esc(L.photo)}</figcaption>` : ""}`;
 
-    /* веер: кадр игры спереди, логотипы продуктов по бокам */
-    const cover = devs.map((d) => t(d.cover) || (t(d.photos) || [])[0]).find(Boolean);
-    const fan = [cover && { image: path(cover, "img", "jpg") }, products[1], products[0]].filter(Boolean);
-    const order = fan.length >= 3 ? [1, 2, 0] : fan.length === 2 ? [1, 0] : [0];
-    $("#t-stack").innerHTML = order.map((i) => site(fan[i], fan[i].logo ? 0 : 1, "mini")).join("");
+    /* «Работы» на главной: продукты и игра — как иконки приложений в телефоне */
+    const apps = [...products, ...devs.slice(0, 1)].map((w) => {
+      const name = t(w.title), icon = href(t(w.icon)), logo = href(t(w.logo));
+      const face = icon
+        ? `<span class="ico full"><img src="${icon}" alt=""></span>`
+        : logo
+        ? `<span class="ico logo"><img src="${logo}" alt=""></span>`
+        : `<span class="ico word"><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h11l3-5 4 10 4-8 2 3h16"/></svg><b>${esc(name)}</b></span>`;
+      return `<li class="app">${face}<span class="app-name">${esc(name)}</span></li>`;
+    });
+    $("#t-stack").innerHTML = apps.length ? `<ul class="dock">${apps.join("")}</ul>` : "";
     const sum = [products.length && count(products.length), videoCount && count(videoCount, "vid")].filter(Boolean);
     set("#t-works", sum.length ? sum.join(" · ") : L.empty);
     set("#t-about", A.lead);
@@ -252,7 +256,7 @@
           </div>
           <p class="g-text">${esc(t(d.description))}</p>
           ${tagList(d.tags)}
-          ${photoGrid(d.photos, d.title)}
+          ${photoGrid(d.photos, d.title, d.layout)}
           ${url ? `<div class="links"><a href="${url}"${ext(url)}>${esc(L.openSite)} ↗</a></div>` : ""}
         </article>`;
       });
@@ -274,12 +278,12 @@
     $("#a-skills").innerHTML = list(A.skills).map((s) => `<li>${esc(s)}</li>`).join("");
     $("#a-tools").innerHTML = list(A.tools).map((s) => `<li>${esc(s)}</li>`).join("");
     ["#a-skills", "#a-tools"].forEach((id) => { $(id).closest(".box").hidden = !$(id).children.length; });
-    const K = A.artcraft || {}, apps = K.apps || [];
+    const K = A.artcraft || {}, crafts = K.apps || [];
     $("#a-craft").hidden = !t(K.title);
     set("#a-craft-h", K.title);
     set("#a-craft-badge", L.free);
     set("#a-craft-text", K.text);
-    $("#a-apps").innerHTML = apps
+    $("#a-apps").innerHTML = crafts
       .map((a) => `<li><span class="mono" aria-hidden="true">${esc(t(a.mono) || String(t(a.name)).slice(0, 2))}</span><b>${esc(t(a.name))}</b><span class="does">${esc(t(a.does))}</span>${t(a.like) ? `<small>${esc(L.instead)} ${esc(t(a.like))}</small>` : ""}</li>`)
       .join("");
 

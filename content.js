@@ -46,26 +46,26 @@ window.SITE = {
       ru: [
         "Делаю сайты, веб-приложения и игры. Каждый день работаю с ChatGPT, Claude и Claude Code — так разрабатываю цифровые продукты и решаю задачи.",
         "Монтирую видео, делаю моушн-графику и посты для соцсетей. Работаю полностью в ArtCraft — бесплатной замене Adobe, о нём ниже.",
-        "Умею работать в Blender — в нём готовим 3D для нашей игры «Последний сигнал», кооп-хоррора на Unreal Engine 5.",
+        "Моделирую и анимирую в Blender — в нём готовим 3D для нашей игры «Последний сигнал», кооп-хоррора на Unreal Engine 5.",
         "Открыт к фриланс-проектам, сотрудничеству и новым предложениям.",
       ],
       en: [
         "I build websites, web applications and games. I work with ChatGPT, Claude and Claude Code every day to develop digital products and solve problems.",
         "I edit video and make motion graphics and social media posts. I work fully in ArtCraft — a free alternative to Adobe, more on it below.",
-        "I can work in Blender — we use it for the 3D in our game “Last Signal”, a co-op horror on Unreal Engine 5.",
+        "I model and animate in Blender — we use it for the 3D in our game “Last Signal”, a co-op horror on Unreal Engine 5.",
         "Open to freelance projects, collaboration and new opportunities.",
       ],
       uk: [
         "Створюю сайти, вебзастосунки та ігри. Щодня працюю з ChatGPT, Claude і Claude Code — так розробляю цифрові продукти й розв'язую задачі.",
         "Монтую відео, роблю моушн-графіку та пости для соцмереж. Працюю повністю в ArtCraft — безкоштовній заміні Adobe, про нього нижче.",
-        "Вмію працювати в Blender — у ньому готуємо 3D для нашої гри «Останній сигнал», кооп-хорору на Unreal Engine 5.",
+        "Моделюю й анімую в Blender — у ньому готуємо 3D для нашої гри «Останній сигнал», кооп-хорору на Unreal Engine 5.",
         "Відкритий до фриланс-проєктів, співпраці та нових пропозицій.",
       ],
     },
     skills: {
-      ru: ["Управление продуктом", "Разработка с AI-агентами", "Разработка игр", "3D в Blender", "Монтаж видео", "Моушн-графика", "Компьютерные сети", "Системное администрирование", "Поиск и устранение неполадок"],
-      en: ["Product management", "Development with AI agents", "Game development", "3D in Blender", "Video editing", "Motion graphics", "Computer networking", "System administration", "Troubleshooting"],
-      uk: ["Управління продуктом", "Розробка з AI-агентами", "Розробка ігор", "3D у Blender", "Монтаж відео", "Моушн-графіка", "Комп'ютерні мережі", "Системне адміністрування", "Пошук і усунення несправностей"],
+      ru: ["Управление продуктом", "Разработка с AI-агентами", "Разработка игр", "3D в Blender", "Анимация в Blender", "Монтаж видео", "Моушн-графика", "Компьютерные сети", "Системное администрирование", "Поиск и устранение неполадок"],
+      en: ["Product management", "Development with AI agents", "Game development", "3D in Blender", "Animation in Blender", "Video editing", "Motion graphics", "Computer networking", "System administration", "Troubleshooting"],
+      uk: ["Управління продуктом", "Розробка з AI-агентами", "Розробка ігор", "3D у Blender", "Анімація в Blender", "Монтаж відео", "Моушн-графіка", "Комп'ютерні мережі", "Системне адміністрування", "Пошук і усунення несправностей"],
     },
     tools: ["Claude Code", "Claude", "ChatGPT", "GitHub", "ArtCraft", "FilmCraft", "EffectCraft", "PhotoCraft", "FigCraft", "GridCraft", "WordCraft", "Blender", "Unreal Engine", "Higgsfield"],
 
@@ -104,19 +104,6 @@ window.SITE = {
       },
       items: [
         {
-          title: "Rozholos",
-          year: "2026",
-          status: "live",
-          description: {
-            ru: "Мониторинг Telegram-каналов, новостных сайтов и YouTube-эфиров для Украины: сводит шум в сюжеты и показывает, что о вас говорят и как это восприняли люди. Веду продукт как Technical Product Manager.",
-            en: "Monitoring of Telegram channels, news sites and YouTube streams for Ukraine: it turns the noise into stories and shows what is said about you and how people took it. I lead the product as Technical Product Manager.",
-            uk: "Моніторинг Telegram-каналів, новинних сайтів і YouTube-ефірів для України: зводить шум у сюжети й показує, що про вас кажуть і як це сприйняли люди. Веду продукт як Technical Product Manager.",
-          },
-          tags: ["AI", "Telegram", { ru: "Аналитика", en: "Analytics", uk: "Аналітика" }],
-          url: "https://rozholos.com",
-          logo: "assets/media/logos/rozholos.png",
-        },
-        {
           title: "GOO Fashion",
           year: "2026",
           status: "live",
@@ -128,6 +115,20 @@ window.SITE = {
           tags: [{ ru: "AI-стилист", en: "AI stylist", uk: "AI-стиліст" }, "E-commerce"],
           url: "https://goo-fashion.com",
           logo: "assets/media/logos/goo.png",
+        },
+        {
+          title: "Rozholos",
+          year: "2026",
+          status: "live",
+          description: {
+            ru: "Мониторинг Telegram-каналов, новостных сайтов и YouTube-эфиров для Украины: сводит шум в сюжеты и показывает, что о вас говорят и как это восприняли люди. Веду продукт как Technical Product Manager.",
+            en: "Monitoring of Telegram channels, news sites and YouTube streams for Ukraine: it turns the noise into stories and shows what is said about you and how people took it. I lead the product as Technical Product Manager.",
+            uk: "Моніторинг Telegram-каналів, новинних сайтів і YouTube-ефірів для України: зводить шум у сюжети й показує, що про вас кажуть і як це сприйняли люди. Веду продукт як Technical Product Manager.",
+          },
+          tags: ["AI", "Telegram", { ru: "Аналитика", en: "Analytics", uk: "Аналітика" }],
+          url: "https://rozholos.com",
+          logo: "assets/media/logos/rozholos.png",
+          icon: "assets/media/logos/rozholos-icon.png", // иконка-«приложение» на главной (без неё — логотип на белом)
         },
       ],
     },
@@ -185,11 +186,11 @@ window.SITE = {
 
     // 3D — модели. Картинка: assets/media/3d/ИМЯ.jpg → image: "assets/media/3d/ИМЯ.jpg".
     models: {
-      title: { ru: "3D-проекты", en: "3D projects", uk: "3D-проєкти" },
+      title: { ru: "3D и анимация в Blender", en: "3D & animation in Blender", uk: "3D та анімація в Blender" },
       sub: {
-        ru: "Предметы для нашей игры: каждый собран кодом в Blender, без готовых моделей.",
-        en: "Props for our game: each one built with code in Blender, no stock models.",
-        uk: "Предмети для нашої гри: кожен зібраний кодом у Blender, без готових моделей.",
+        ru: "Моделирую и анимирую в Blender. Здесь — предметы для нашей игры, собранные без готовых моделей.",
+        en: "I model and animate in Blender. Here are props for our game, built without stock models.",
+        uk: "Моделюю й анімую в Blender. Тут — предмети для нашої гри, зібрані без готових моделей.",
       },
       // image: файл assets/media/3d/ИМЯ.jpg (4:3)
       items: [
@@ -243,15 +244,15 @@ window.SITE = {
       items: [
         {
           title: { ru: "Последний сигнал", en: "Last Signal", uk: "Останній сигнал" },
-          note: { ru: "хоррор-игра · Unreal Engine 5", en: "horror game · Unreal Engine 5", uk: "хорор-гра · Unreal Engine 5" },
+          note: { ru: "хоррор-игра · Unreal\u00a0Engine\u00a05", en: "horror game · Unreal\u00a0Engine\u00a05", uk: "хорор-гра · Unreal\u00a0Engine\u00a05" },
           description: {
             ru: "Разрабатываю свою хоррор-игру на Unreal Engine 5: кооп от первого лица на загадочной космической станции. Кадры — из свежей сборки.",
             en: "I'm developing my own horror game on Unreal Engine 5: first-person co-op on a mysterious space station. Shots from the latest build.",
             uk: "Розробляю свою хорор-гру на Unreal Engine 5: кооп від першої особи на загадковій космічній станції. Кадри — зі свіжої збірки.",
           },
           tags: ["Unreal Engine 5", "Blender", "Claude Code"],
-          cover: "station-lab", // кадр для карточки «Работы» на главной
-          photos: ["station-quarters", "station-hall", "station-lights", "station-lab", "station-engine", "station-cameras"],
+          photos: ["game-corridor", "game-suit", "game-tablet", "game-radio"],
+          layout: "shots", // первый кадр крупно, остальные в ряд
           url: "",
         },
         {

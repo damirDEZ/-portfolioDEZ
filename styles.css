@@ -220,42 +220,53 @@ a.tile:hover .go { transform: rotate(45deg); }
   font-size: 13px;
 }
 
-/* Работы: веер мини-сайтов */
-.stack { position: relative; flex: 1; min-height: 190px; }
-.mini {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(54%, 320px);
-  aspect-ratio: 16 / 10;
+/* Работы: продукты и игра — как иконки приложений в телефоне */
+.stack { flex: 1; display: grid; place-items: center; min-height: 170px; }
+.dock {
+  --ico: clamp(64px, 8.2vw, 118px);
   display: flex;
-  flex-direction: column;
-  border-radius: 12px;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 18px 40px -8px rgba(22, 30, 45, 0.28), 0 0 0 1px rgba(22, 23, 26, 0.04);
-  overflow: hidden;
-  transform: translate(-50%, -50%) translate(var(--x, 0), var(--y, 0)) rotate(var(--rot, 0deg));
-  transition: transform 0.5s var(--ease);
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 30px);
+  padding: clamp(14px, 1.8vw, 22px) clamp(16px, 2.2vw, 28px) clamp(12px, 1.4vw, 16px);
+  border-radius: calc(var(--ico) * 0.42);
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 18px 40px -24px rgba(22, 30, 45, 0.45);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
-.mini:nth-child(1) { --x: -34%; --y: -26%; --rot: -6deg; }
-.mini:nth-child(2) { --x: 34%; --y: -26%; --rot: 6deg; }
-.mini:nth-child(3), .mini:only-child { --x: 0%; --y: 20%; --rot: 0deg; z-index: 1; }
-/* задние карточки выглядывают сверху — логотип в их открытом углу */
-.mini:nth-child(1):not(:last-child) .screen.brand { place-items: start; align-content: start; padding: 9% 0 0 10%; }
-.mini:nth-child(2):not(:last-child) .screen.brand { place-items: start end; align-content: start; padding: 9% 10% 0 0; }
-.mini:not(:last-child) .screen.brand img { width: 44%; }
-.mini:first-child:nth-last-child(2) { --x: -16%; --y: 6%; --rot: -6deg; }
-.mini:nth-child(2):last-child { --x: 12%; --y: -4%; --rot: 3deg; z-index: 1; }
-a.tile:hover .mini:first-child:nth-last-child(2) { --x: -24%; --rot: -9deg; }
-a.tile:hover .mini:nth-child(2):last-child { --x: 18%; --rot: 5deg; }
-a.tile:hover .mini:nth-child(1) { --x: -42%; --y: -32%; --rot: -9deg; }
-a.tile:hover .mini:nth-child(2) { --x: 42%; --y: -32%; --rot: 9deg; }
-a.tile:hover .mini:nth-child(3) { --y: 24%; }
+.app { display: grid; justify-items: center; gap: 9px; width: calc(var(--ico) + 14px); }
+.ico {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ico);
+  height: var(--ico);
+  border-radius: 23%;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(22, 23, 26, 0.12), 0 12px 24px -12px rgba(22, 23, 26, 0.55);
+  transition: transform 0.45s var(--ease);
+}
+.ico::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08); pointer-events: none; }
+.ico.full img { width: 100%; height: 100%; object-fit: cover; }
+.ico.logo { background: linear-gradient(160deg, #ffffff 0%, #eef0f3 100%); }
+.ico.logo img { width: 74%; }
+/* игра: название вместо логотипа */
+.ico.word {
+  align-content: center;
+  gap: 7%;
+  padding: 0 9%;
+  background: radial-gradient(120% 90% at 50% 0%, #30343a 0%, #121315 70%);
+  color: #eef0ee;
+  text-align: center;
+}
+.ico.word svg { width: 56%; fill: none; stroke: #6fe39a; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(111, 227, 154, 0.6)); }
+.ico.word b { font-size: calc(var(--ico) * 0.105); font-weight: 600; line-height: 1.15; letter-spacing: 0.07em; text-transform: uppercase; }
+.app-name { font-size: 13px; font-weight: 500; line-height: 1.25; text-align: center; letter-spacing: -0.01em; }
+a.tile:hover .app:nth-child(1) .ico { transform: translateY(-5px); }
+a.tile:hover .app:nth-child(2) .ico { transform: translateY(-5px); transition-delay: 0.05s; }
+a.tile:hover .app:nth-child(3) .ico { transform: translateY(-5px); transition-delay: 0.1s; }
 
-.mini > img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; }
-
-/* мини-макет сайта (и в веере, и в карточках работ) */
+/* мини-макет сайта — для работы без логотипа и скриншота */
 .bar { display: flex; gap: 5px; padding: 9px 11px; border-bottom: 1px solid #ececec; }
 .bar i { width: 7px; height: 7px; border-radius: 50%; background: #d6d6d6; }
 .screen { flex: 1; display: grid; align-content: center; gap: 7px; padding: 0 9%; }
@@ -268,16 +279,9 @@ a.tile:hover .mini:nth-child(3) { --y: 24%; }
 .v1 .bar i { background: #444; }
 .v1 u { opacity: 0.28; }
 .v1 em { background: #fff; }
-.screen.brand {
-  place-items: center;
-  padding: 0 16%;
-  background: linear-gradient(150deg, #ffffff 0%, #eef1f4 100%);
-}
-.screen.brand img { width: 78%; max-height: 46%; object-fit: contain; }
-.v1 .screen.brand { background: linear-gradient(150deg, #ffffff 0%, #eef1f4 100%); }
-.v2 .screen:not(.brand) { grid-template-columns: minmax(0, 1fr) 36%; column-gap: 8%; align-items: center; }
-.v2 .screen:not(.brand) > * { grid-column: 1; }
-.v2 .screen:not(.brand)::after { content: ""; grid-column: 2; grid-row: 1 / 5; aspect-ratio: 3 / 4; border-radius: 6px; background: var(--ink); }
+.v2 .screen { grid-template-columns: minmax(0, 1fr) 36%; column-gap: 8%; align-items: center; }
+.v2 .screen > * { grid-column: 1; }
+.v2 .screen::after { content: ""; grid-column: 2; grid-row: 1 / 5; aspect-ratio: 3 / 4; border-radius: 6px; background: var(--ink); }
 
 /* Обо мне */
 .t-text { margin-top: auto; font-size: 15px; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
@@ -519,7 +523,12 @@ a.tile:hover .mini:nth-child(3) { --y: 24%; }
 /* посты-карусель 4:5 — ровный ряд */
 .pgrid.posts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .pgrid.posts li:first-child:nth-last-child(n) { grid-column: auto; }
-.pgrid.posts .ph { border-radius: 14px; box-shadow: 0 10px 24px -14px rgba(22, 23, 26, 0.45); }
+.pgrid.posts .ph { border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(22, 23, 26, 0.1), 0 12px 26px -18px rgba(22, 23, 26, 0.45); }
+/* кадры игры: первый во всю ширину, дальше квадрат и два 3:2 — одной высоты */
+.pgrid.shots { grid-template-columns: 2fr 3fr 3fr; gap: 10px; }
+.pgrid.shots li:first-child { grid-column: 1 / -1; }
+.pgrid.shots li:not(:first-child) .ph { height: 100%; }
+.pgrid.shots li:not(:first-child) img { height: 100%; object-fit: cover; }
 
 /* 3D-предметы */
 .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; }
@@ -694,6 +703,13 @@ a.tile:hover .mini:nth-child(3) { --y: 24%; }
 @media (max-width: 700px) {
   .works-grid { grid-template-columns: minmax(0, 1fr); }
   .vgrid.tall, .pgrid.posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pgrid.shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .model { padding: 8px 8px 14px; border-radius: 18px; }
+  .model h4 { padding: 0 4px; font-size: 15px; }
+  .model p { padding: 0 4px; font-size: 13px; }
+  .pgrid.shots li:first-child:nth-last-child(n) { grid-column: 1 / -1; }
+  .pgrid.shots li:first-child:nth-last-child(2n) ~ li:last-child { grid-column: 1 / -1; }
   .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pgrid li:first-child:nth-last-child(3n + 1) { grid-column: auto; }
   .pgrid li:first-child:nth-last-child(2n + 1) { grid-column: 1 / -1; }
@@ -716,7 +732,7 @@ a.tile:hover .mini:nth-child(3) { --y: 24%; }
   .hero { min-height: 0; }
   .photo { aspect-ratio: 4 / 3; min-height: 0; }
   .tile.works { min-height: 340px; }
-  .mini { width: 58%; }
+
   .about-grid { grid-template-columns: minmax(0, 1fr); }
   .apps { grid-template-columns: minmax(0, 1fr); }
   .exp-list > li { grid-template-columns: minmax(0, 1fr); }
