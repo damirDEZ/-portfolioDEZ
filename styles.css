@@ -216,11 +216,34 @@ a.tile:hover .mini:nth-child(3) { --y: -10%; }
   padding: 8px max(3vw, 16px) 40px;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
+  gap: 16px 24px;
   font-size: 14px;
   color: #8a8a8a;
 }
+.f-info { display: flex; flex-wrap: wrap; gap: 4px 0; }
+.f-info span:empty { display: none; }
+.f-info span + span::before { content: "·"; margin: 0 10px; }
+
+/* переключатель языка */
+.langs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #1a1a1a; }
+.langs button {
+  min-width: 52px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #a3a3a3;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.langs button:hover { color: #fff; }
+.langs button[aria-pressed="true"] { background: #f2f2f2; color: var(--ink); }
 
 /* ============ Раскрытая карточка ============ */
 .panel {

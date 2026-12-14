@@ -16,9 +16,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="draft" id="draft" hidden>
-    Черновик: тексты и работы — примеры. Замени их в файле content.js и поставь draft: false.
-  </div>
+  <div class="draft" id="draft" data-i18n="draft" hidden></div>
 
   <!-- ================= ГЛАВНАЯ: карточки ================= -->
   <main class="bento" id="home">
@@ -33,80 +31,84 @@
 
     <figure class="tile photo" id="photo"></figure>
 
-    <a class="tile works" href="#works" data-open="works" aria-label="Работы — открыть">
-      <div class="t-head"><h2>Работы</h2><span class="go" aria-hidden="true">↗</span></div>
+    <a class="tile works" href="#works" data-open="works">
+      <div class="t-head"><h2 data-i18n="works"></h2><span class="go" aria-hidden="true">↗</span></div>
       <div class="stack" id="t-stack" aria-hidden="true"></div>
       <p class="t-foot" id="t-works"></p>
     </a>
 
-    <a class="tile about" href="#about" data-open="about" aria-label="Обо мне — открыть">
-      <div class="t-head"><h2>Обо мне</h2><span class="go" aria-hidden="true">↗</span></div>
+    <a class="tile about" href="#about" data-open="about">
+      <div class="t-head"><h2 data-i18n="about"></h2><span class="go" aria-hidden="true">↗</span></div>
       <p class="t-text" id="t-about"></p>
     </a>
 
-    <a class="tile exp" href="#experience" data-open="experience" aria-label="Опыт — открыть">
-      <div class="t-head"><h2>Опыт</h2><span class="go" aria-hidden="true">↗</span></div>
+    <a class="tile exp" href="#experience" data-open="experience">
+      <div class="t-head"><h2 data-i18n="experience"></h2><span class="go" aria-hidden="true">↗</span></div>
       <ul class="t-list" id="t-exp"></ul>
     </a>
 
-    <a class="tile contact" href="#contact" data-open="contact" aria-label="Контакты — открыть">
-      <div class="t-head"><h2>Контакты</h2><span class="go" aria-hidden="true">↗</span></div>
-      <p class="t-foot"><span class="muted">Написать</span><b id="t-mail"></b></p>
+    <a class="tile contact" href="#contact" data-open="contact">
+      <div class="t-head"><h2 data-i18n="contact"></h2><span class="go" aria-hidden="true">↗</span></div>
+      <p class="t-foot"><span class="muted" data-i18n="write"></span><b id="t-mail"></b></p>
     </a>
   </main>
 
   <footer class="foot" id="foot">
-    <span id="f-name"></span>
-    <span id="f-loc"></span>
+    <p class="f-info"><span id="f-name"></span><span id="f-loc"></span></p>
+    <div class="langs" role="group" aria-label="Language / Язык / Мова">
+      <button type="button" id="lang-ru" data-lang="ru" lang="ru" title="Русский">RU</button>
+      <button type="button" id="lang-en" data-lang="en" lang="en" title="English">EN</button>
+      <button type="button" id="lang-uk" data-lang="uk" lang="uk" title="Українська">UA</button>
+    </div>
   </footer>
 
   <!-- ================= Раскрытые карточки ================= -->
   <section class="panel works" id="p-works" role="dialog" aria-modal="true" aria-labelledby="pt-works" hidden>
-    <div class="p-bar"><button class="close" type="button" aria-label="Закрыть">✕</button></div>
+    <div class="p-bar"><button class="close" type="button">✕</button></div>
     <div class="p-in">
-      <h2 class="p-title" id="pt-works">Работы</h2>
-      <p class="p-sub">Сайты и проекты — готовые и те, над которыми работаю сейчас.</p>
-      <div class="filters" id="filters" aria-label="Фильтр работ"></div>
+      <h2 class="p-title" id="pt-works" data-i18n="works"></h2>
+      <p class="p-sub" data-i18n="worksSub"></p>
+      <div class="filters" id="filters"></div>
       <div class="works-grid" id="works-grid"></div>
     </div>
   </section>
 
   <section class="panel about" id="p-about" role="dialog" aria-modal="true" aria-labelledby="pt-about" hidden>
-    <div class="p-bar"><button class="close" type="button" aria-label="Закрыть">✕</button></div>
+    <div class="p-bar"><button class="close" type="button">✕</button></div>
     <div class="p-in">
-      <h2 class="p-title" id="pt-about">Обо мне</h2>
+      <h2 class="p-title" id="pt-about" data-i18n="about"></h2>
       <p class="lead" id="a-lead"></p>
       <div class="about-grid">
         <div class="a-text" id="a-text"></div>
-        <div class="box"><h3>Умею</h3><ul class="chips" id="a-skills"></ul></div>
-        <div class="box"><h3>Инструменты</h3><ul class="chips" id="a-tools"></ul></div>
+        <div class="box"><h3 data-i18n="skills"></h3><ul class="chips" id="a-skills"></ul></div>
+        <div class="box"><h3 data-i18n="tools"></h3><ul class="chips" id="a-tools"></ul></div>
       </div>
     </div>
   </section>
 
   <section class="panel exp" id="p-experience" role="dialog" aria-modal="true" aria-labelledby="pt-exp" hidden>
-    <div class="p-bar"><button class="close" type="button" aria-label="Закрыть">✕</button></div>
+    <div class="p-bar"><button class="close" type="button">✕</button></div>
     <div class="p-in">
-      <h2 class="p-title" id="pt-exp">Опыт</h2>
-      <p class="p-sub">Где и чем занимался.</p>
+      <h2 class="p-title" id="pt-exp" data-i18n="experience"></h2>
+      <p class="p-sub" data-i18n="expSub"></p>
       <ol class="exp-list" id="exp"></ol>
     </div>
   </section>
 
   <section class="panel contact" id="p-contact" role="dialog" aria-modal="true" aria-labelledby="pt-contact" hidden>
-    <div class="p-bar"><button class="close" type="button" aria-label="Закрыть">✕</button></div>
+    <div class="p-bar"><button class="close" type="button">✕</button></div>
     <div class="p-in">
-      <h2 class="p-title" id="pt-contact">Контакты</h2>
-      <p class="p-sub">Открыт к фриланс-проектам, сотрудничеству и новым предложениям.</p>
+      <h2 class="p-title" id="pt-contact" data-i18n="contact"></h2>
+      <p class="p-sub" id="c-note"></p>
       <a class="mail" id="mail" href="#"></a>
       <div class="c-actions">
-        <button class="btn" type="button" id="copy">Скопировать почту</button>
+        <button class="btn" type="button" id="copy" data-i18n="copy"></button>
       </div>
       <ul class="socials" id="socials"></ul>
     </div>
   </section>
 
-  <noscript><p class="foot">Для работы сайта включи JavaScript.</p></noscript>
+  <noscript><p class="foot">Включи JavaScript · Enable JavaScript · Увімкни JavaScript</p></noscript>
 
   <script src="content.js"></script>
   <script src="main.js"></script>
