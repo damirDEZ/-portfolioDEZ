@@ -14,6 +14,7 @@ window.SITE = {
 
   // ---------- КТО ТЫ ----------
   name: "Damir Mamedkhanov",
+  age: 18, // маленькие цифры рядом с фамилией; поменяй, когда исполнится 19
   role: {
     ru: "Technical Product Manager в Rozholos",
     en: "Technical Product Manager at Rozholos",

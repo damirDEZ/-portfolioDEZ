@@ -28,6 +28,7 @@
       noMail: "Мои контакты", empty: "Скоро здесь появятся работы.", photo: "Здесь будет твоё фото",
       proj: { one: "проект", few: "проекта", many: "проектов", other: "проекта" },
       vid: { other: "видео" },
+      yrs: { one: "год", few: "года", many: "лет", other: "года" },
     },
     en: {
       title: "portfolio",
@@ -45,6 +46,7 @@
       noMail: "My contacts", empty: "Projects coming soon.", photo: "Your photo goes here",
       proj: { one: "project", other: "projects" },
       vid: { one: "video", other: "videos" },
+      yrs: { one: "year old", other: "years old" },
     },
     uk: {
       title: "портфоліо",
@@ -62,6 +64,7 @@
       noMail: "Мої контакти", empty: "Незабаром тут з'являться роботи.", photo: "Тут буде твоє фото",
       proj: { one: "проєкт", few: "проєкти", many: "проєктів", other: "проєкту" },
       vid: { other: "відео" },
+      yrs: { one: "рік", few: "роки", many: "років", other: "року" },
     },
   };
   const LANGS = Object.keys(UI);
@@ -147,7 +150,15 @@
     $("#draft").hidden = !S.draft;
 
     /* --- главная --- */
-    set("#h-name", name);
+    /* имя: фамилия с возрастом не переносится, размер шрифта — по самому длинному слову */
+    const words = String(name).trim().split(/\s+/);
+    const age = Number(S.age) > 0 ? Math.floor(Number(S.age)) : 0;
+    const last = words.pop() || "";
+    const h1 = $("#h-name");
+    h1.innerHTML = (words.length ? `${esc(words.join(" "))} ` : "") +
+      `<span class="nw">${esc(last)}${age ? `<sup class="age" aria-hidden="true">${age}</sup>` : ""}</span>` +
+      (age ? `<span class="sr-only">, ${esc(count(age, "yrs"))}</span>` : "");
+    h1.style.setProperty("--len", Math.max(...String(name).split(/\s+/).map((w) => w.length), 1) + (age ? 1 : 0));
     set("#h-status", S.status);
     set("#h-role", S.role);
     set("#h-intro", S.intro);
